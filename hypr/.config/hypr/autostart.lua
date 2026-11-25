@@ -1,37 +1,37 @@
--- Extra apps at login.
+-- Extra apps at login, each on its own workspace.
 --
--- Omarchy gives every monitor its own workspaces 1-10, backed by a block of
--- real Hyprland ids (the Dell 1-10, the laptop 11-20, the Acer 21-30, ...).
--- So ask Omarchy for the real id of a slot on the focused monitor instead of
--- hardcoding a number, or the windows land on another monitor's workspaces and
--- show up in the bar as extra "guest" workspaces.
-local function slot(n)
-  local monitor = hl.get_active_monitor()
-  if not monitor then
-    return tostring(n) .. " silent"
+-- Workspace numbers are global (see workspaces.lua): workspace 3 is 3 on
+-- whichever monitor shows it.
+--
+-- Each app waits until Hyprland has a real monitor. After a shutdown docked
+-- with the lid closed, Omarchy's clamshell flag keeps the laptop panel off at
+-- the next login, so for a second or two there is no monitor at all, and
+-- Hyprland drops any window created then: it never appears
+-- (omacom/omarchy#20169). The wait is in the shell, not a Lua event handler,
+-- because Omarchy reloads the config while it turns the panel back on, and a
+-- reload drops Lua handlers. `exec` keeps the app on the shell's pid, so the
+-- workspace rule still matches its window. Gives up waiting after 30 seconds.
+local wait_for_monitor = "for i in $(seq 150); do "
+  .. "hyprctl monitors -j | jq -e 'any(.[]; .name != \"FALLBACK\")' >/dev/null 2>&1 && break; "
+  .. "sleep 0.2; done; exec "
+
+-- Started directly, not through Omarchy's launchers (which detach them), so
+-- the workspace rule can match the new window.
+local function start(command, workspace)
+  if workspace then
+    hl.exec_cmd(wait_for_monitor .. command, { workspace = workspace .. " silent" })
+  else
+    hl.exec_cmd(wait_for_monitor .. command)
   end
-  return tostring(o.workspaces.workspace_id(monitor, n)) .. " silent"
 end
 
 -- claude-desktop is a launcher script, so match its window class instead.
--- Registered at config load (for reloads) and again at start, since monitors
--- may not exist yet when the config is first read.
-local function claude_rule()
-  if hl.get_active_monitor() then
-    o.window("^com\\.anthropic\\.Claude$", { workspace = slot(4) })
-  end
-end
+o.window("^com\\.anthropic\\.Claude$", { workspace = "4 silent" })
 
-claude_rule()
-
--- Chrome and Ghostty are started directly (not through Omarchy's launchers,
--- which detach them) so the workspace rule can match the new window.
 hl.on("hyprland.start", function()
-  claude_rule()
-  hl.exec_cmd("google-chrome-stable", { workspace = slot(1) })
-  hl.exec_cmd("ghostty", { workspace = slot(3) })
-  hl.exec_cmd("claude-desktop")
-  hl.exec_cmd("nautilus", { workspace = slot(7) })
+  start("google-chrome-stable", 1)
+  start("ghostty", 3)
+  start("claude-desktop")
+  start("nautilus", 7)
+  start(o.launch("bitwarden-desktop"))
 end)
-
-o.launch_on_start("bitwarden-desktop")
