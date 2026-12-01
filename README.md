@@ -10,7 +10,7 @@ adds what's personal on top.
 | `bootstrap.sh` | One-command setup: a list of tasks (install, configure, clone repos) |
 | `encrypt.sh` | Re-encrypts `secrets/` from the live files after you change or rotate keys |
 | `stow.sh` | Links the configs into `~` with GNU Stow, backing up whatever is in the way |
-| `zsh/ git/ tmux/ ghostty/ yazi/ zathura/ mbake/ bin/ nvim/` | Stow packages for portable configs |
+| `zsh/ git/ tmux/ ghostty/ yazi/ zathura/ mbake/ direnv/ bin/ nvim/` | Stow packages for portable configs |
 | `hypr/` | Hyprland overrides (`bindings/monitors/input/looknfeel/autostart.lua`) |
 | `omarchy/` | Omarchy hook that reports config changes after `omarchy update` |
 | `claude-desktop/` | Launch flags for Claude Desktop: points it at GNOME Keyring, which Electron can't detect under Hyprland |
@@ -189,6 +189,8 @@ into zsh: entering a folder with an `.envrc` loads its variables, leaving it
 unloads them. A new or changed `.envrc` only runs after `direnv allow` in that
 folder. The work repo uses this for `~/work/repos/.envrc` (API tokens for
 scripts under `~/work/repos`), so no secrets live in shell rc files.
+`direnv/.config/direnv/direnv.toml` keeps it quiet: no loading/unloading or
+`export +VAR` lines, only errors (such as a blocked `.envrc`).
 
 ## 5. Living with it
 
