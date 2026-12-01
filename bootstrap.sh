@@ -75,8 +75,10 @@ base() {
 }
 
 dev() {
-  bold "Development (Neovim toolchain, LSP prerequisites, debugger)"
+  bold "Development (Neovim toolchain, LSP prerequisites, debugger, direnv)"
   pkgs cmake ninja gdb srecord
+  # Per-folder environment (.envrc); hooked into zsh by the direnv oh-my-zsh plugin
+  pkgs direnv
 
   # `vi` opens nvim (system-wide, so sudo and other tools get it too)
   sudo ln -sfn /usr/bin/nvim /usr/local/bin/vi
@@ -217,7 +219,7 @@ zsh_setup() {
   if [[ ! -f $HOME/.oh-my-zsh/oh-my-zsh.sh ]]; then
     sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
   fi
-  sed -i 's/^plugins=(.*)/plugins=(git zsh-autosuggestions fzf zoxide)/' "$HOME/.zshrc"
+  sed -i 's/^plugins=(.*)/plugins=(git zsh-autosuggestions fzf zoxide direnv)/' "$HOME/.zshrc"
 
   if [[ $(getent passwd "$USER" | cut -d: -f7) == /usr/bin/zsh ]]; then
     echo "  already zsh"

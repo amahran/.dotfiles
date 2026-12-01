@@ -179,10 +179,16 @@ activated or may be suspended or revoked: check them in the eOI portal
 ### 4.9 zsh
 The `oh_my_zsh` task runs the oh-my-zsh installer, which writes its default
 `~/.zshrc` (not tracked here), then sets the plugins line to
-`plugins=(git zsh-autosuggestions fzf zoxide)` and makes zsh your shell.
+`plugins=(git zsh-autosuggestions fzf zoxide direnv)` and makes zsh your shell.
 Your own aliases, functions and key bindings are in
 `zsh/.oh-my-zsh/custom/personal.zsh`, which oh-my-zsh loads automatically.
 Update oh-my-zsh with `omz update`.
+
+The `direnv` plugin hooks [direnv](https://direnv.net) (installed by `dev`)
+into zsh: entering a folder with an `.envrc` loads its variables, leaving it
+unloads them. A new or changed `.envrc` only runs after `direnv allow` in that
+folder. The work repo uses this for `~/work/repos/.envrc` (API tokens for
+scripts under `~/work/repos`), so no secrets live in shell rc files.
 
 ## 5. Living with it
 
