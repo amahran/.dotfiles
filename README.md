@@ -11,7 +11,7 @@ adds what's personal on top.
 | `encrypt.sh` | Re-encrypts `secrets/` from the live files after you change or rotate keys |
 | `stow.sh` | Links the configs into `~` with GNU Stow, backing up whatever is in the way |
 | `zsh/ git/ tmux/ ghostty/ yazi/ zathura/ mbake/ direnv/ bin/ nvim/` | Stow packages for portable configs |
-| `hypr/` | Hyprland overrides (`bindings/monitors/input/looknfeel/autostart.lua`) |
+| `hypr/` | Hyprland overrides (`bindings/monitors/input/looknfeel/autostart/workspaces.lua`) |
 | `omarchy/` | Omarchy hook that reports config changes after `omarchy update` |
 | `folio/` | Folio plugin that lists the `smb://`/`sftp://` bookmarks in a Servers section of the sidebar (Folio's Pinned section shows only local folders). Linked as a whole folder, since Folio runs plugin commands only from inside the plugin's own folder |
 | `claude-desktop/` | Launch flags for Claude Desktop: points it at GNOME Keyring, which Electron can't detect under Hyprland |
@@ -130,6 +130,11 @@ Omarchy keys these replace moved to:
 
 Lock stays on Omarchy's `Super + Ctrl + L`. `autostart.lua` opens Chrome on
 workspace 1, Ghostty on 3 and the Claude web app on 4 at login.
+
+**Workspaces:** `workspaces.lua` (loaded from `bindings.lua`) turns off
+Omarchy's per-monitor workspace numbering, so workspace 3 stays 3 on any
+monitor and undocking doesn't shuffle them. To get Omarchy's way back, delete
+the `require("hypr.workspaces")` line at the end of `bindings.lua`.
 
 **Monitors:** dock the laptop, run `hyprctl monitors`, and check that the
 external screen is named `DP-4`, `DP-5` or `DP-6` as in

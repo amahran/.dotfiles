@@ -43,3 +43,8 @@ o.bind("ALT + SHIFT + C", "Webcam static frame", os.getenv("HOME") .. "/.local/s
 -- Quick notes (window rules in looknfeel.lua) ---------------------------------
 o.bind("SUPER + ALT + N", "Quick capture", "ghostty --class=local.capture -e " .. os.getenv("HOME") .. "/.local/scripts/capture")
 o.bind("SUPER + ALT + I", "Open inbox", "ghostty --class=local.inbox -e nvim " .. os.getenv("HOME") .. "/notes/inbox.md")
+
+-- Workspaces -----------------------------------------------------------------
+-- Global workspace numbers: SUPER + 3 is workspace 3 on any monitor, and
+-- undocking doesn't renumber anything (see workspaces.lua).
+require("hypr.workspaces")
