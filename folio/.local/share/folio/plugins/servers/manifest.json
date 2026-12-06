@@ -1,0 +1,6 @@
+{
+  "folio": 1,
+  "requires": ["jq"],
+  "poll": { "command": ["./servers"], "every": 60 },
+  "section": { "title": "Servers" }
+}

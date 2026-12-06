@@ -16,11 +16,13 @@ TARGET="${STOW_TARGET:-$HOME}"
 BACKUP="${STOW_BACKUP:-$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)}"
 
 # Packages to be stowed.
-DEFAULT_PACKAGES=(zsh git ssh tmux ghostty yazi zathura mbake direnv bin nvim hypr omarchy claude-desktop)
+DEFAULT_PACKAGES=(zsh git ssh tmux ghostty yazi zathura mbake direnv bin nvim hypr omarchy folio claude-desktop)
 
-# Packages whose top-level directory is replaced as a whole (one symlink to the
-# directory) instead of file-by-file.
-declare -A FOLDED=([nvim]=".config/nvim")
+# Packages whose given directory is replaced as a whole (one symlink to the
+# directory) instead of file-by-file. Its parents are created as real folders
+# first, so only that directory is linked. Folio runs a plugin's commands only
+# from inside the plugin's own folder, so a plugin is linked whole.
+declare -A FOLDED=([nvim]=".config/nvim" [folio]=".local/share/folio/plugins/servers")
 
 CHECK=0
 packages=()
@@ -108,7 +110,11 @@ for pkg in "${packages[@]}"; do
   clear_conflicts "$pkg"
 
   stow_args=(--dir "$DOTFILES" --target "$TARGET" --restow)
-  [[ -z ${FOLDED[$pkg]:-} ]] && stow_args+=(--no-folding)
+  if [[ -n ${FOLDED[$pkg]:-} ]]; then
+    ((CHECK)) || mkdir -p "$TARGET/$(dirname "${FOLDED[$pkg]}")"
+  else
+    stow_args+=(--no-folding)
+  fi
   if ((CHECK)); then
     # Conflicts are expected here: nothing was actually moved out of the way.
     stow "${stow_args[@]}" --no --verbose=1 "$pkg" 2>&1 | sed 's/^/  /' || true

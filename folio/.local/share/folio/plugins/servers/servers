@@ -1,0 +1,36 @@
+#!/bin/sh
+# Folio sidebar section "Servers": the remote bookmarks (smb://, sftp://, ...)
+# that Folio's Pinned section leaves out. Opening one mounts it through GVfs,
+# which takes a saved password from the keyring.
+#
+# Reads Folio's own bookmarks.json, or the GTK bookmarks file Nautilus used
+# until Folio has written one. Based on the example in Folio's docs/plugins.md.
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+folio="$config/folio/bookmarks.json"
+gtk="$config/gtk-3.0/bookmarks"
+
+if [ -r "$folio" ]; then
+  entries=$(jq -c '.[]? | {uri: (.uri // ""), label: (.label // "")}' "$folio" 2>/dev/null)
+elif [ -r "$gtk" ]; then
+  # One per line: URI, then an optional label after the first space.
+  entries=$(jq -Rc 'select(length > 0)
+    | (index(" ")) as $i
+    | if $i then {uri: .[:$i], label: (.[$i + 1:] | gsub("^ +| +$"; ""))}
+      else {uri: ., label: ""} end' "$gtk")
+fi
+
+printf '%s\n' "$entries" | jq -sc '{
+  items: [
+    .[]
+    | select(.uri | test("^(sftp|smb|davs?|ftp)://"))
+    | (.uri | sub("^[^:]+://"; "") | split("/")[0]) as $host
+    | {
+        id: .uri,
+        name: (if .label == "" then $host else .label end),
+        icon: "server.svg",
+        subtitle: ((.uri | split("://")[0] | ascii_upcase) + " · " + $host),
+        details: [["Address", .uri]],
+        open: { mount: .uri }
+      }
+  ]
+}' 2>/dev/null || printf '{"items":[]}\n'

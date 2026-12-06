@@ -13,6 +13,7 @@ adds what's personal on top.
 | `zsh/ git/ tmux/ ghostty/ yazi/ zathura/ mbake/ direnv/ bin/ nvim/` | Stow packages for portable configs |
 | `hypr/` | Hyprland overrides (`bindings/monitors/input/looknfeel/autostart.lua`) |
 | `omarchy/` | Omarchy hook that reports config changes after `omarchy update` |
+| `folio/` | Folio plugin that lists the `smb://`/`sftp://` bookmarks in a Servers section of the sidebar (Folio's Pinned section shows only local folders). Linked as a whole folder, since Folio runs plugin commands only from inside the plugin's own folder |
 | `claude-desktop/` | Launch flags for Claude Desktop: points it at GNOME Keyring, which Electron can't detect under Hyprland |
 | `system/` | Files for outside `~`, mirroring `/` (none right now). The `system_files` task copies them with sudo (not stowed) |
 | `pkgbuilds/` | Local Arch packages for software that's not in the repos or AUR (today: AKD's Croatian eID middleware) |
