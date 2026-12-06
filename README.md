@@ -15,8 +15,7 @@ adds what's personal on top.
 | `omarchy/` | Omarchy hook that reports config changes after `omarchy update` |
 | `folio/` | Folio plugin that lists the `smb://`/`sftp://` bookmarks in a Servers section of the sidebar (Folio's Pinned section shows only local folders). Linked as a whole folder, since Folio runs plugin commands only from inside the plugin's own folder |
 | `claude-desktop/` | Launch flags for Claude Desktop: points it at GNOME Keyring, which Electron can't detect under Hyprland |
-| `system/` | Files for outside `~`, mirroring `/` (none right now). The `system_files` task copies them with sudo (not stowed) |
-| `pkgbuilds/` | Local Arch packages for software that's not in the repos or AUR (today: AKD's Croatian eID middleware) |
+| `system/` | Files for outside `~`, mirroring `/`: today AKD's TEST certificate authorities, listed as distrusted (see 4.7). The `system_files` task copies them with sudo (not stowed) |
 | `eid/` | Stow package for the Croatian eID: a p11-kit server drop-in that hosts the card library outside Chrome. Stowed by the `croatian_eid` task, not by `stow.sh` |
 
 `vim/` (a plain vim config) is kept for machines without nvim but is **not**
@@ -64,13 +63,12 @@ in the `TASKS` list at the top of `bootstrap.sh`, in order:
   moves Omarchy's versions of the same files to `~/.dotfiles-backup/<timestamp>/`;
   preview with `./stow.sh --check`), `omarchy` (everything done through
   Omarchy's own commands: Chrome, Ghostty, VS Code, sudoless Docker),
-  `croatian_eid` (builds `pkgbuilds/certilia-middleware`, runs its PKCS#11
+  `croatian_eid` (installs Certilia's `certiliamiddleware` from the AUR, runs its PKCS#11
   library in the p11-kit user server, and registers p11-kit's client module in
   Chrome's `~/.pki/nssdb`; see 4.7), `locale_setup` (keeps English but uses en_GB for dates, paper size and
   units: dd/mm/yyyy, A4, metric; print dialogs otherwise default to US
-  Letter), `system_files` (copies `system/` into `/`; empty today: the
-  logind drop-in that kept a docked laptop on AC power from suspending
-  when its lid is closed is now shipped by Omarchy 4.6). Existing
+  Letter), `system_files` (copies `system/` into `/` and refreshes the
+  trust store when a certificate file changed). Existing
   SSH files are never overwritten.
 - **Clone repos** — `repos_personal`.
 - **Work** — `work` clones the private repo set in `WORK_REPO` to
@@ -167,8 +165,13 @@ with `journalctl --user -u p11-kit-server`). Certilia Client (in the app
 launcher) shows the card and its certificates and changes PINs. If the site still
 says no valid certificate was chosen, the card's certificates may not be
 activated or may be suspended or revoked: check them in the eOI portal
-(eoi.akd.hr). To update the middleware, see the comment at the top of
-`pkgbuilds/certilia-middleware/PKGBUILD`.
+(eoi.akd.hr). The middleware comes from Certilia's own AUR package,
+`certiliamiddleware`, so `omarchy update` keeps it current. That package also
+adds AKD's certificate authorities to the system trust store, five TEST ones
+included. Those can sign a certificate for any website, so
+`system/etc/ca-certificates/trust-source/blocklist/` lists them as distrusted;
+the card login doesn't need them. Check with
+`trust list --filter=blocklist | grep -i test`.
 
 ### 4.8 Optional
 - **Docker without sudo:** Omarchy deliberately keeps you out of the `docker`

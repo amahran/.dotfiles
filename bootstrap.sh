@@ -129,22 +129,23 @@ locale_setup() {
 }
 
 # Croatian eID card (eOI), for e-Građani and other logins through idp.akd.hr.
-# AKD only ships an Ubuntu .deb, so pkgbuilds/certilia-middleware repackages it.
-# Chrome and Chromium need its PKCS#11 library; without it the site says no
-# valid certificate was chosen. Loaded into Chrome directly, though, the library
+# Certilia maintains certiliamiddleware in the AUR (its .deb, repackaged), so
+# `omarchy update` keeps it current. It adds AKD's CAs to the system trust
+# store, TEST ones included; system_files distrusts those (system/etc/
+# ca-certificates/trust-source/blocklist). Chrome and Chromium need its PKCS#11
+# library; without it the site says no valid certificate was chosen. Loaded into Chrome directly, though, the library
 # crashes Chrome whenever the card is removed or loses contact. So the p11-kit
 # user server loads it (drop-in in eid/), and Chrome gets p11-kit's client
 # module, which reaches the card over a socket. Insert the card before starting
 # Chrome: if Chrome starts without it, restart Chrome once the card is in.
 croatian_eid() {
   bold "Croatian eID (eOI)"
-  local dir="$DOTFILES/pkgbuilds/certilia-middleware" want
-  want="$(source "$dir/PKGBUILD" && echo "$pkgver-$pkgrel")"
-  if [[ $(pacman -Q certilia-middleware 2>/dev/null) == "certilia-middleware $want" ]]; then
-    echo "  ok      certilia-middleware $want"
-  else
-    (cd "$dir" && makepkg -sic --noconfirm)
+  # Our own repackage of the same .deb, used before the AUR package existed.
+  # Both hold the same files, so the old one goes first (its dependencies stay).
+  if pacman -Q certilia-middleware &>/dev/null; then
+    sudo pacman -R --noconfirm certilia-middleware
   fi
+  pkgs certiliamiddleware
 
   "$DOTFILES/stow.sh" eid
   systemctl --user daemon-reload
@@ -176,7 +177,7 @@ croatian_eid() {
 # to the same path, since stow only links into ~.
 system_files() {
   bold "System config files"
-  local src dst
+  local src dst trust_changed=0
   if [[ ! -d $DOTFILES/system ]]; then
     echo "  none"
     return
@@ -188,8 +189,13 @@ system_files() {
     else
       sudo install -D -m 644 "$src" "$dst"
       echo "  copied  $dst"
+      if [[ $dst == /etc/ca-certificates/* ]]; then trust_changed=1; fi
     fi
   done < <(find "$DOTFILES/system" -type f -print0)
+  if ((trust_changed)); then
+    sudo update-ca-trust
+    echo "  updated the system trust store"
+  fi
   # logind.conf.d changes need `sudo systemctl reload systemd-logind` or a
   # reboot (restarting logind would end the session).
 }
