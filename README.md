@@ -11,7 +11,7 @@ adds what's personal on top.
 | `encrypt.sh` | Re-encrypts `secrets/` from the live files after you change or rotate keys |
 | `stow.sh` | Links the configs into `~` with GNU Stow, backing up whatever is in the way |
 | `zsh/ git/ tmux/ ghostty/ yazi/ zathura/ mbake/ direnv/ bin/ nvim/` | Stow packages for portable configs |
-| `hypr/` | Hyprland overrides (`bindings/monitors/input/looknfeel/autostart/workspaces.lua`) |
+| `hypr/` | Hyprland overrides (`bindings/input/looknfeel/autostart/workspaces.lua`). `monitors.lua` is left to Omarchy |
 | `omarchy/` | Omarchy hook that reports config changes after `omarchy update` |
 | `folio/` | Folio plugin that lists the `smb://`/`sftp://` bookmarks in a Servers section of the sidebar (Folio's Pinned section shows only local folders). Linked as a whole folder, since Folio runs plugin commands only from inside the plugin's own folder |
 | `claude-desktop/` | Launch flags for Claude Desktop: points it at GNOME Keyring, which Electron can't detect under Hyprland |
@@ -134,10 +134,11 @@ Omarchy's per-monitor workspace numbering, so workspace 3 stays 3 on any
 monitor and undocking doesn't shuffle them. To get Omarchy's way back, delete
 the `require("hypr.workspaces")` line at the end of `bindings.lua`.
 
-**Monitors:** dock the laptop, run `hyprctl monitors`, and check that the
-external screen is named `DP-4`, `DP-5` or `DP-6` as in
-`hypr/.config/hypr/monitors.lua`. Adjust the name or scale there if not.
-Changes apply on save.
+**Monitors:** set each screen's resolution, refresh rate, scale and position
+in the Displays panel on the bar. Omarchy saves them per physical monitor (make,
+model and serial, so the dock's changing `DP-n` names don't matter) in
+`~/.local/state/omarchy/monitors/settings`, outside the dotfiles. It also sets
+`GDK_SCALE` from them. `~/.config/hypr/monitors.lua` stays Omarchy's own file.
 
 ### 4.5 Chrome
 Open Chrome and sign in.
