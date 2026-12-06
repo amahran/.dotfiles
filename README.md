@@ -14,7 +14,7 @@ adds what's personal on top.
 | `hypr/` | Hyprland overrides (`bindings/monitors/input/looknfeel/autostart.lua`) |
 | `omarchy/` | Omarchy hook that reports config changes after `omarchy update` |
 | `claude-desktop/` | Launch flags for Claude Desktop: points it at GNOME Keyring, which Electron can't detect under Hyprland |
-| `system/` | Files for outside `~`, mirroring `/`. The `system_files` task copies them with sudo (not stowed) |
+| `system/` | Files for outside `~`, mirroring `/` (none right now). The `system_files` task copies them with sudo (not stowed) |
 | `pkgbuilds/` | Local Arch packages for software that's not in the repos or AUR (today: AKD's Croatian eID middleware) |
 | `eid/` | Stow package for the Croatian eID: a p11-kit server drop-in that hosts the card library outside Chrome. Stowed by the `croatian_eid` task, not by `stow.sh` |
 
@@ -67,10 +67,9 @@ in the `TASKS` list at the top of `bootstrap.sh`, in order:
   library in the p11-kit user server, and registers p11-kit's client module in
   Chrome's `~/.pki/nssdb`; see 4.7), `locale_setup` (keeps English but uses en_GB for dates, paper size and
   units: dd/mm/yyyy, A4, metric; print dialogs otherwise default to US
-  Letter), `system_files` (copies `system/` into `/`; today that's a
-  logind drop-in so closing the lid on AC power doesn't suspend: docked, the
-  lock screen turns the monitor off, logind then sees no external display and
-  suspended the laptop, dropping the VPN). Existing
+  Letter), `system_files` (copies `system/` into `/`; empty today: the
+  logind drop-in that kept a docked laptop on AC power from suspending
+  when its lid is closed is now shipped by Omarchy 4.6). Existing
   SSH files are never overwritten.
 - **Clone repos** — `repos_personal`.
 - **Work** — `work` clones the private repo set in `WORK_REPO` to

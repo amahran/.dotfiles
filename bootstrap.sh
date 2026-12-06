@@ -177,6 +177,10 @@ croatian_eid() {
 system_files() {
   bold "System config files"
   local src dst
+  if [[ ! -d $DOTFILES/system ]]; then
+    echo "  none"
+    return
+  fi
   while IFS= read -r -d '' src; do
     dst="/${src#"$DOTFILES/system/"}"
     if sudo cmp -s "$src" "$dst"; then
@@ -186,8 +190,8 @@ system_files() {
       echo "  copied  $dst"
     fi
   done < <(find "$DOTFILES/system" -type f -print0)
-  # logind.conf.d changes take effect at the next boot (restarting logind
-  # would end the session).
+  # logind.conf.d changes need `sudo systemctl reload systemd-logind` or a
+  # reboot (restarting logind would end the session).
 }
 
 ssh_keys() {

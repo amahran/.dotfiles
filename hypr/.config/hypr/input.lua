@@ -9,5 +9,6 @@ hl.config({
   },
 })
 
--- Three-finger swipe to change workspace
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+-- Touchpad gestures are Omarchy's (default/hypr/gestures.lua): 3 fingers
+-- left/right switch workspace, up the agent console, down the menu; 4 fingers
+-- move the window or go fullscreen.
