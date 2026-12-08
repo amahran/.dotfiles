@@ -262,9 +262,12 @@ omarchy() {
   # /usr/share/dbus-1/services/org.freedesktop.FileManager1.service, so pacman
   # needs --overwrite for it; the stowed copy in ~/.local/share (nautilus/)
   # decides which one answers. Super + Shift + F is rebound in bindings.lua.
-  pacman -Qq nautilus &>/dev/null ||
+  # sushi is the Space quick preview; nautilus-python runs Omarchy's LocalSend
+  # and transcode menu entries (~/.local/share/nautilus-python/extensions).
+  pacman -Qq nautilus sushi nautilus-python &>/dev/null ||
     sudo pacman -S --needed --noconfirm \
-      --overwrite /usr/share/dbus-1/services/org.freedesktop.FileManager1.service nautilus
+      --overwrite /usr/share/dbus-1/services/org.freedesktop.FileManager1.service \
+      nautilus sushi nautilus-python
   xdg-mime default org.gnome.Nautilus.desktop inode/directory
 }
 
