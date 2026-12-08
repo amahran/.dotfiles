@@ -27,6 +27,9 @@ o.bind("SUPER + ALT + SHIFT + L", "Cycle workspace layout back", "omarchy-hyprla
 o.rebind("SUPER + BACKSPACE", "Terminal", { omarchy = "terminal" }) -- was: toggle window transparency -> SUPER + SHIFT + BACKSPACE
 o.rebind("SUPER + SHIFT + BACKSPACE", "Toggle window transparency", "omarchy-hyprland-window-transparency-toggle") -- was: toggle window gaps -> Appearance menu
 o.bind("SUPER + D", "Apps menu", "omarchy-menu toggle apps")
+-- Nautilus instead of Omarchy's Folio (still installed)
+o.rebind("SUPER + SHIFT + F", "File manager", "uwsm-app -- nautilus --new-window")
+hl.unbind("SUPER + ALT + SHIFT + F") -- was: Folio in the terminal's folder (home inside tmux)
 
 -- Capture --------------------------------------------------------------------
 hl.unbind("PRINT") -- was: screenshot -> SUPER + ALT + P

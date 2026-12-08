@@ -32,6 +32,6 @@ hl.on("hyprland.start", function()
   start("google-chrome-stable", 1)
   start("ghostty", 3)
   start("claude-desktop")
-  start("folio", 7) -- Omarchy 4.6 replaced Nautilus with Folio
+  start("nautilus --new-window", 7)
   start(o.launch("bitwarden-desktop"))
 end)

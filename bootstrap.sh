@@ -257,6 +257,15 @@ omarchy() {
 
   # VS Code. Omarchy's installer overwrites settings.json, so only run it once.
   pacman -Qq visual-studio-code-bin &>/dev/null || omarchy-install-editor-vscode
+
+  # Nautilus as the file manager, beside Omarchy's Folio. Both packages ship
+  # /usr/share/dbus-1/services/org.freedesktop.FileManager1.service, so pacman
+  # needs --overwrite for it; the stowed copy in ~/.local/share (nautilus/)
+  # decides which one answers. Super + Shift + F is rebound in bindings.lua.
+  pacman -Qq nautilus &>/dev/null ||
+    sudo pacman -S --needed --noconfirm \
+      --overwrite /usr/share/dbus-1/services/org.freedesktop.FileManager1.service nautilus
+  xdg-mime default org.gnome.Nautilus.desktop inode/directory
 }
 
 # ---------------------------------------------------------------- repos

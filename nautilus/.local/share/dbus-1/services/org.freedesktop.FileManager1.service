@@ -1,0 +1,7 @@
+# Nautilus answers "show in folder" and other FileManager1 requests, not
+# Omarchy's Folio. Both packages ship this service in /usr/share, so whichever
+# was installed or upgraded last would win there; this copy in
+# ~/.local/share is read first.
+[D-BUS Service]
+Name=org.freedesktop.FileManager1
+Exec=/usr/bin/nautilus --gapplication-service
