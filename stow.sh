@@ -16,7 +16,7 @@ TARGET="${STOW_TARGET:-$HOME}"
 BACKUP="${STOW_BACKUP:-$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)}"
 
 # Packages to be stowed.
-DEFAULT_PACKAGES=(zsh git ssh tmux ghostty yazi zathura mbake direnv bin nvim hypr omarchy folio nautilus claude-desktop)
+DEFAULT_PACKAGES=(zsh git ssh tmux ghostty yazi zathura mbake direnv bin nvim hypr omarchy folio nautilus claude-desktop mise)
 
 # Packages whose given directory is replaced as a whole (one symlink to the
 # directory) instead of file-by-file. Its parents are created as real folders

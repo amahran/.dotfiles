@@ -63,7 +63,7 @@ clone() {
 # sudo systemctl enable --now docker.socket
 base() {
   bold "Base tools and fonts"
-  pkgs stow age tree man-pages 7zip \
+  pkgs stow age tree man-pages 7zip pv \
     otf-monaspace-nerdfonts
 
   # Build the man page index now; man-db.timer skips itself on battery, which
@@ -77,6 +77,10 @@ base() {
 dev() {
   bold "Development (Neovim toolchain, LSP prerequisites, debugger, direnv)"
   pkgs cmake ninja gdb srecord
+  # clang ships clangd (C/C++ LSP for nvim). Omarchy's installer used to bring
+  # it, but its package list no longer does.
+  pkgs clang llvm cppcheck doxygen
+  pkgs github-cli
   # Per-folder environment (.envrc); hooked into zsh by the direnv oh-my-zsh plugin
   pkgs direnv
 
@@ -88,6 +92,11 @@ desktop() {
   bold "Desktop apps"
   pkgs zathura zathura-pdf-mupdf claude-desktop \
     v4l-utils # v4l-utils: for link2c-static-frame.sh (Insta360 Link 2C)
+  pkgs bitwarden pdfarranger gnome-calculator
+  # chromium: a second browser beside Chrome (Omarchy no longer installs it)
+  pkgs chromium
+  # Microsoft fonts (AUR), so Office documents render with their own fonts
+  pkgs ttf-ms-fonts
 
   # nordvpn
   pkgs nordvpn-bin
@@ -98,10 +107,14 @@ desktop() {
   # (pcsc_scan from pcsc-tools shows the reader and whether a card is in it)
   pkgs pcsclite ccid pcsc-tools
   sudo systemctl enable --now pcscd.socket
+  # German eAT (Aufenthaltstitel) online ID
+  pkgs ausweisapp
 
   # Scanning (Brother MFC-L2860DWE over the network). NAPS2 has its own eSCL
   # driver; sane-airscan makes the scanner show up under its SANE driver too.
   pkgs naps2-bin sane-airscan
+  # OCR for scanned PDFs (ocrmypdf is AUR), with German text recognition
+  pkgs ocrmypdf tesseract-data-deu
 }
 
 virt() {
