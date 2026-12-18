@@ -39,6 +39,9 @@ o.window({ title = "^(Calculator)$" }, { float = true })
 o.window("^local\\.capture$", { name = "quick-capture", float = true, center = true, size = { 700, 240 } })
 o.window("^local\\.inbox$", { name = "inbox", float = true, center = true, size = { 1100, 700 } })
 
+-- OpenConnect VPN login window
+o.window("^(nm-openconnect-auth-dialog)$", { float = true, center = true, size = { 900, 760 } })
+
 -- Opt another application in to Omarchy's standard transparency.
 -- Find its class with: hyprctl clients
 -- o.transparent_window("my-app")
