@@ -17,6 +17,7 @@ adds what's personal on top.
 | `nautilus/` | Makes Nautilus, not Omarchy's Folio, answer "show in folder" requests (a D-Bus service file read before the system one), and puts GTK's Open/Save dialogs back in place of Folio's (`hyprland-portals.conf`). The `omarchy` task installs Nautilus and makes it the default for folders |
 | `claude-desktop/` | Launch flags for Claude Desktop: points it at GNOME Keyring, which Electron can't detect under Hyprland |
 | `mise/` | Global mise tools (`glab`, `node`). Omarchy's agent wrappers also run `mise use -g`, so what they add shows up as a diff here |
+| `wireplumber/` | Audio device rules: hides the Scarlett Solo's Input 2 (Inst/Line), which Omarchy's audio panel lists under the same name as the mic input |
 | `system/` | Files for outside `~`, mirroring `/`: today AKD's TEST certificate authorities, listed as distrusted (see 4.7). The `system_files` task copies them with sudo (not stowed) |
 | `eid/` | Stow package for the Croatian eID: a p11-kit server drop-in that hosts the card library outside Chrome. Stowed by the `croatian_eid` task, not by `stow.sh` |
 
